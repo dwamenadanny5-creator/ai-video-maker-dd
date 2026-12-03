@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DWAMENA EDITOR V6 - REAL MOVING VIDEO</title>
+<title>DWAMENA V7 - KWASI TALKS</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui;background:#0f0f1a;color:#fff;padding:14px}
@@ -12,138 +12,178 @@ h1 span{color:#ff2d55}
 .card{background:#1c1c2e;border-radius:16px;padding:14px;margin:12px 0}
 label{font-weight:700;font-size:13px;color:#ffd166}
 select,input,textarea{width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0 12px;background:#2a2a40;color:#fff;font-size:14px}
-textarea{min-height:110px}
+textarea{min-height:150px}
 button{width:100%;padding:14px;border:0;border-radius:12px;background:#ff2d55;color:#fff;font-weight:800;font-size:15px;margin-top:8px}
 button.sec{background:#00c2ff}
 button.green{background:#00c853}
 button.dark{background:#333}
 button.orange{background:#ff9800;color:#000}
-#stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
-#stage video{width:100%;height:100%;object-fit:cover}
-#sub{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:22px;font-weight:800;color:yellow;text-shadow:2px 2px 0 #000;padding:0 10px;z-index:2}
-#titleTop{position:absolute;top:10px;left:0;right:0;text-align:center;font-weight:800;font-size:16px;text-shadow:1px 1px 0 #000;z-index:2}
-.timeline{display:flex;gap:6px;overflow-x:auto;margin-top:10px}
-.timeline div{min-width:70px;height:50px;background:#2a2a40;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;border:2px solid transparent;text-align:center}
-.timeline div.active{border-color:#ff2d55}
+#stage{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(#2a1a0a,#000);border-radius:12px;overflow:hidden;display:flex;justify-content:center;align-items:flex-end;gap:10px;padding:15px}
+.char{width:42%;text-align:center;transition:all .3s;opacity:.4;transform:scale(.9)}
+.char.active{opacity:1;transform:scale(1)}
+.avatar{width:100%;aspect-ratio:1;background:#444;border-radius:50%;overflow:hidden;position:relative;border:4px solid #fff}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.mouth{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);width:34px;height:8px;background:#000;border-radius:50%;transition:height .08s, width .08s}
+.char.talking .mouth{height:22px;width:42px;background:#7a0000;box-shadow:inset 0 4px 0 #fff}
+.eyes{position:absolute;top:32%;left:0;right:0;display:flex;justify-content:center;gap:28px}
+.eyes span{width:10px;height:10px;background:#000;border-radius:50%}
+.name{font-weight:800;margin-top:6px;font-size:14px}
+#sub{position:absolute;top:12px;left:10px;right:10px;text-align:center;font-size:20px;font-weight:800;color:yellow;text-shadow:2px 2px 0 #000;z-index:5}
 .small{font-size:12px;opacity:.8;text-align:center}
+.badge{background:#ff2d55;padding:3px 8px;border-radius:20px;font-size:11px}
 </style>
 </head>
 <body>
-<h1>🎬 DWAMENA <span>EDITOR V6</span> - REAL MOVING VIDEO</h1>
-<p class="small">Real videos: People walk, run, drive, fight - Not photos!</p>
+<h1>🎬 DWAMENA <span>V7</span> - KWASI TALKS 🗣️</h1>
+<p class="small">Real Dialogue Movie - Mouth Moves When They Talk!</p>
 
 <div class="card">
-<label>🎥 YOUR MOVIE - REAL VIDEO PLAYER</label>
 <div id="stage">
-<video id="stageVideo" autoplay muted loop playsinline src="https://videos.pexels.com/video-files/3205624/3205624-hd_1920_1080_25fps.mp4"></video>
-<div id="titleTop">KWASI WUSU - THE LAST SOLDIER</div>
-<div id="sub">Tap PLAY to watch - People will MOVE!</div>
+<div id="sub">Tap PLAY - Kwasi will TALK!</div>
+<div class="char" id="charKwasi">
+<div class="avatar">
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400">
+<div class="eyes"><span></span><span></span></div>
+<div class="mouth" id="mouthKwasi"></div>
 </div>
-<div class="timeline" id="timeline"></div>
-<p class="small" id="status">Scene 1 / 6 - City - People moving</p>
+<div class="name">🎖️ KWASI WUSU</div>
+</div>
+<div class="char" id="charAma">
+<div class="avatar">
+<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400">
+<div class="eyes"><span></span><span></span></div>
+<div class="mouth" id="mouthAma"></div>
+</div>
+<div class="name">👩 AMA</div>
+</div>
+</div>
+<p class="small" id="status">Ready - 2 characters. Kwasi + Ama.</p>
 </div>
 
 <div class="card">
 <label>1. MOVIE TITLE</label>
 <input id="movieTitle" value="KWASI WUSU - THE LAST SOLDIER">
 
-<label>2. YOUR SCRIPT - VOICE WILL SPEAK THIS</label>
-<textarea id="script">Kwasi Wusu was just a taxi driver in Accra. Everyone laughed at him. They did not know he was a soldier. One day, the mafia kidnapped Ama, the woman he loves. Kwasi opened his old army box. He said, I have to break my promise. Now, one man against a whole mafia. The twist is his brother is alive. Kwasi wins. Never judge a book by its cover.</textarea>
+<label>2. DIALOGUE - WRITE LIKE A FILM! (Name: What they say)</label>
+<textarea id="script">Kwasi: Ama, don't cry. I will save you. I promise.
+Ama: Kwasi, they took me! The mafia is coming! Please help me!
+Kwasi: Listen to me. I was a soldier. I have not forgotten how to fight.
+Ama: But they are many! You are only one man!
+Kwasi: One soldier is enough. I am coming for you now. Wait for me.
+Ama: I believe you, Kwasi. Come quickly!</textarea>
 
-<label>3. CHOOSE SCENE TO CHANGE VIDEO</label>
-<select id="sceneSel">
-<option value="0">Scene 1 - Accra City / Driving</option>
-<option value="1">Scene 2 - Market / People Walking</option>
-<option value="2">Scene 3 - Soldier / Running</option>
-<option value="3">Scene 4 - Girl / Sad / Danger</option>
-<option value="4">Scene 5 - Fight / Action</option>
-<option value="5">Scene 6 - Happy Ending / Family</option>
-</select>
-<select id="vidSel">
-<option value="https://videos.pexels.com/video-files/3205624/3205624-hd_1920_1080_25fps.mp4">🏙️ City Traffic - Cars Moving</option>
-<option value="https://videos.pexels.com/video-files/3015510/3015510-hd_1920_1080_24fps.mp4">🚶 People Walking in City</option>
-<option value="https://videos.pexels.com/video-files/2795747/2795747-hd_1920_1080_25fps.mp4">🏃 Man Running - Action</option>
-<option value="https://videos.pexels.com/video-files/3205624/3205624-hd_1920_1080_25fps.mp4">🚕 Driving in City</option>
-<option value="https://videos.pexels.com/video-files/2759477/2759477-hd_1920_1080_25fps.mp4">👊 Fight Training - Punching</option>
-<option value="https://videos.pexels.com/video-files/3015510/3015510-hd_1920_1080_24fps.mp4">👩 Woman Walking - Sad</option>
-<option value="https://videos.pexels.com/video-files/2795747/2795747-hd_1920_1080_25fps.mp4">🔥 Running / Chasing</option>
-<option value="https://videos.pexels.com/video-files/3205624/3205624-hd_1920_1080_25fps.mp4">🌅 Happy Ending - City Sunset</option>
-</select>
-<button class="sec" onclick="changeVid()">🎬 CHANGE VIDEO FOR THIS SCENE</button>
-
-<label>4. VOICE SPEED</label>
+<label>3. WHO IS TALKING? - APP WILL AUTO-DETECT FROM YOUR SCRIPT</label>
 <select id="voiceSel">
-<option value="1">Normal Voice</option>
-<option value="0.8">Slow Story Voice</option>
-<option value="1.3">Fast TikTok Voice</option>
+<option value="1">Normal Talking Speed</option>
+<option value="0.85">Slow - Emotional</option>
+<option value="1.2">Fast - Action</option>
 </select>
 
-<button onclick="playMovie()">▶️ PLAY MOVIE - REAL VIDEO + VOICE + SUBTITLES</button>
+<button onclick="playMovie()">▶️ PLAY - WATCH THEM TALK!</button>
 <button class="dark" onclick="stopMovie()">⏹️ STOP</button>
-<button class="orange" onclick="makeScript()">✨ LOAD KWASI WUSU SCRIPT</button>
-<button class="green" onclick="alert('To SAVE: Turn on Screen Recorder on your phone, tap PLAY, let it play full, stop recorder. You now have MP4!')">📹 HOW TO SAVE VIDEO</button>
+<button class="orange" onclick="loadExample()">✨ LOAD FULL FIGHT SCENE DIALOGUE</button>
+<button class="sec" onclick="changeKwasi()">👨 CHANGE KWASI FACE</button>
+<button class="sec" onclick="changeAma()">👩 CHANGE AMA FACE</button>
+<button class="green" onclick="alert('To SAVE: Turn on Screen Recorder, tap PLAY, let them talk, stop recorder = MP4 video for YouTube!')">📹 HOW TO SAVE VIDEO</button>
 </div>
 
 <div class="card">
-<p style="font-size:13px;line-height:1.6"><b>WHY THIS MOVES NOW:</b><br>Old V5 used PHOTOS - photos can't walk.<br>New V6 uses REAL VIDEOS - videos DO walk, run, drive, fight.<br><br><b>NOTE:</b> The actors are real stock actors, not Kwasi Wusu face. To get Kwasi face talking, you need Veo (paid). But for FREE YouTube, this is what most channels use - real moving video + your story voice.</p>
+<p style="font-size:13px;line-height:1.6"><b>HOW TALKING WORKS:</b><br>1. You write <b>Kwasi: ...</b> → Kwasi mouth moves + voice speaks<br>2. You write <b>Ama: ...</b> → Ama mouth moves + voice speaks<br>3. The one talking lights up, the other goes dark - like real film!<br><br><b>To add Villain:</b> Write <b>Villain: ...</b> - it will use Kwasi face but deep voice. In V8 we will add 3rd face.</p>
 </div>
 
 <script>
-let vids = [
-"https://videos.pexels.com/video-files/3205624/3205624-hd_1920_1080_25fps.mp4",
-"https://videos.pexels.com/video-files/3015510/3015510-hd_1920_1080_24fps.mp4",
-"https://videos.pexels.com/video-files/2795747/2795747-hd_1920_1080_25fps.mp4",
-"https://videos.pexels.com/video-files/3015510/3015510-hd_1920_1080_24fps.mp4",
-"https://videos.pexels.com/video-files/2759477/2759477-hd_1920_1080_25fps.mp4",
-"https://videos.pexels.com/video-files/3205624/3205624-hd_1920_1080_25fps.mp4"
-];
-let playing=false, idx=0, timer=null;
-let video=document.getElementById('stageVideo');
+let lines=[];
+let current=0;
+let playing=false;
+let mouthTimer=null;
 
-function renderTimeline(){
-  let t=document.getElementById('timeline');
-  t.innerHTML="";
-  vids.forEach((v,i)=>{
-    let d=document.createElement('div');
-    d.innerHTML="🎬 "+(i+1);
-    d.onclick=()=>showScene(i);
-    t.appendChild(d);
+function parseScript(){
+  let text=document.getElementById('script').value;
+  return text.split('\n').filter(l=>l.trim().length>3).map(l=>{
+    let parts=l.split(':');
+    let who=parts[0].trim().toLowerCase();
+    let say=parts.slice(1).join(':').trim();
+    if(!say){ who='kwasi'; say=l.trim(); }
+    return {who, say};
   });
 }
-renderTimeline();
 
-function showScene(i){
-  idx=i;
-  video.src=vids[i];
-  video.play();
-  document.getElementById('titleTop').innerText=document.getElementById('movieTitle').value;
-  let sentences=document.getElementById('script').value.split('.');
-  let txt=sentences[i]||sentences[0];
-  document.getElementById('sub').innerText=txt;
-  document.getElementById('status').innerText="Scene "+(i+1)+" / 6 - MOVING VIDEO PLAYING - "+txt.slice(0,50);
+function setTalking(who, on){
+  document.getElementById('charKwasi').classList.remove('talking','active');
+  document.getElementById('charAma').classList.remove('talking','active');
+  if(who.includes('ama')){
+    document.getElementById('charAma').classList.add('active');
+    if(on) document.getElementById('charAma').classList.add('talking');
+  } else {
+    document.getElementById('charKwasi').classList.add('active');
+    if(on) document.getElementById('charKwasi').classList.add('talking');
+  }
 }
 
-function changeVid(){
-  let s=parseInt(document.getElementById('sceneSel').value);
-  vids[s]=document.getElementById('vidSel').value;
-  renderTimeline(); showScene(s);
-  alert('Video changed for Scene '+(s+1)+' - Now it MOVES!');
+function animateMouth(){
+  // make mouth open/close fast while talking
+  clearInterval(mouthTimer);
+  mouthTimer=setInterval(()=>{
+    let els=document.querySelectorAll('.char.talking .mouth');
+    els.forEach(m=>{
+      let h=Math.floor(Math.random()*20)+6;
+      m.style.height=h+'px';
+      m.style.width=(30+Math.random()*15)+'px';
+    });
+  },100);
+}
+
+function speakLine(i){
+  if(!playing || i>=lines.length){ stopMovie(); document.getElementById('status').innerText="✅ Movie Finished!"; return; }
+  let line=lines[i];
+  document.getElementById('sub').innerText=line.who.toUpperCase()+": "+line.say;
+  document.getElementById('status').innerText="Now Talking: "+line.who+" - Line "+(i+1)+" / "+lines.length;
+  setTalking(line.who, true);
+  animateMouth();
+  let u=new SpeechSynthesisUtterance(line.say);
+  u.rate=parseFloat(document.getElementById('voiceSel').value);
+  // Kwasi = low pitch, Ama = high pitch
+  if(line.who.includes('ama')){ u.pitch=1.4; } else { u.pitch=0.7; }
+  u.onend=()=>{
+    clearInterval(mouthTimer);
+    setTalking(line.who, false);
+    setTimeout(()=>{ if(playing) speakLine(i+1); },400);
+  };
+  speechSynthesis.speak(u);
 }
 
 function playMovie(){
-  stopMovie(); playing=true;
-  let text=document.getElementById('script').value;
-  let u=new SpeechSynthesisUtterance(text);
-  u.rate=parseFloat(document.getElementById('voiceSel').value);
-  speechSynthesis.speak(u);
-  idx=0; showScene(0);
-  timer=setInterval(()=>{ if(!playing) return; idx=(idx+1)%vids.length; showScene(idx); },7000);
-  document.getElementById('status').innerText="▶️ PLAYING - Real moving video + Voice! Turn on Screen Recorder to SAVE!";
+  stopMovie();
+  playing=true;
+  lines=parseScript();
+  current=0;
+  speakLine(0);
 }
-function stopMovie(){ playing=false; speechSynthesis.cancel(); clearInterval(timer); }
-function makeScript(){
-  document.getElementById('script').value="Kwasi Wusu was just a taxi driver in Accra. Everyone laughed at him. They did not know he was a soldier. One day, the mafia kidnapped Ama, the woman he loves. Kwasi opened his old army box. He said, I have to break my promise. Now, one man against a whole mafia. The twist is his brother is alive. Kwasi wins. Never judge a book by its cover.";
-  alert('Kwasi Wusu script loaded! Tap PLAY - videos will MOVE now!');
+function stopMovie(){
+  playing=false;
+  speechSynthesis.cancel();
+  clearInterval(mouthTimer);
+  setTalking('kwasi', false);
+}
+function loadExample(){
+  document.getElementById('script').value=`Kwasi: Ama, where are you? Answer me!
+Ama: Kwasi! I am in the warehouse! They tied me!
+Kwasi: Don't fear. I am outside. I can hear you.
+Ama: There are 5 men with guns! Don't come!
+Kwasi: I was a soldier for 15 years. 5 men are nothing to me.
+Ama: Kwasi, I love you. Be careful.
+Kwasi: I love you too. I am coming in now. 3... 2... 1...`;
+  alert('Fight scene loaded! Tap PLAY - Watch them TALK!');
+}
+function changeKwasi(){
+  let imgs=["https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400","https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400"];
+  let r=imgs[Math.floor(Math.random()*imgs.length)];
+  document.querySelector('#charKwasi img').src=r;
+}
+function changeAma(){
+  let imgs=["https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400","https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400","https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400"];
+  let r=imgs[Math.floor(Math.random()*imgs.length)];
+  document.querySelector('#charAma img').src=r;
 }
 </script>
 </body>
