@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DWAMENA AI VIDEO MAKER V2</title>
+<title>DWAMENA AI VIDEO MAKER V3</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui;background:#0f0f1a;color:#fff;padding:16px}
@@ -23,8 +23,8 @@ button.sec{background:#00c2ff}
 </head>
 <body>
 
-<h1>🎬 DWAMENA <span>AI VIDEO MAKER</span> V2</h1>
-<p class="small">Action • K-Drama • Nollywood • Comedy • Horror • Romance • Everything</p>
+<h1>🎬 DWAMENA <span>AI VIDEO MAKER</span> V3</h1>
+<p class="small">TikTok • YouTube Shorts • YouTube Long Movies • Action • K-Drama • Ghana • Comedy • Horror</p>
 
 <div class="card">
 <label>1. CHOOSE GENRE</label>
@@ -49,12 +49,21 @@ button.sec{background:#00c2ff}
 <label>4. TWIST / ENDING</label>
 <input id="twist" placeholder="e.g. He owns the company">
 
-<label>5. LENGTH</label>
+<label>5. LENGTH - TIKTOK OR YOUTUBE</label>
 <select id="len">
 <option>30 sec TikTok (3 scenes)</option>
 <option>60 sec TikTok (5 scenes)</option>
 <option>90 sec Drama (7 scenes)</option>
+<option>3 min YouTube Short / TikTok (10 scenes)</option>
+<option>10 min YouTube (25 scenes)</option>
+<option>30 min YouTube (60 scenes)</option>
+<option>1 Hour YouTube Movie (120 scenes)</option>
+<option>2 Hours YouTube Movie (240 scenes)</option>
+<option>3 Hours YouTube Movie (360 scenes)</option>
 </select>
+
+<label>OR TYPE YOUR OWN LENGTH - ANY HOURS YOU WANT</label>
+<input id="customLen" placeholder="e.g. 2 hours, 45 min, 5 hours - leave empty to use above">
 
 <button onclick="make()">✨ GENERATE MY VIDEO ✨</button>
 </div>
@@ -64,7 +73,7 @@ button.sec{background:#00c2ff}
 <div id="out">Your video will appear here... Choose genre and tap GENERATE.</div>
 <br>
 <button class="sec" onclick="copyOut()">📋 COPY SCRIPT</button>
-<p class="small">How to make real video: Copy → Open Veo / Kling / CapCut AI → Paste → Generate → Add subtitles → Post on TikTok</p>
+<p class="small">How to make real video: Copy → Open Veo / Kling / CapCut AI → Paste → Generate → Add subtitles → Post on TikTok / YouTube</p>
 </div>
 
 <script>
@@ -81,14 +90,14 @@ function make(){
   let idea = document.getElementById('idea').value || "A poor hero is looked down on, but has a secret power";
   let ch = document.getElementById('char').value || "Kwame, 24, kind and humble, living in Accra";
   let tw = document.getElementById('twist').value || "At the end everyone discovers he is the real boss / hero";
-  let len = document.getElementById('len').value;
+  let len = document.getElementById('customLen').value || document.getElementById('len').value;
 
   let out = "🎬 GENRE: " + genre + "\n";
   out += "⏱️ LENGTH: " + len + "\n\n";
   out += "👤 MAIN CHARACTER: " + ch + "\n";
   out += "💡 IDEA: " + idea + "\n\n";
   out += "--- SCENE 1 - HOOK (First 3 seconds - MUST SHOCK) ---\n";
-  out += "Cinematic vertical video, " + genre + ". " + ch + " is insulted / ignored. Someone says: 'You will never make it.' Camera zooms on face. Text: 'They laughed at him...'\n\n";
+  out += "Cinematic video, " + genre + ". " + ch + " is insulted / ignored. Someone says: 'You will never make it.' Camera zooms on face. Text: 'They laughed at him...'\n\n";
   out += "--- SCENE 2 - THE CONFLICT ---\n";
   out += idea + ". Dialogue with emotion. Other characters laugh, gossip, or threaten. Tension high.\n\n";
   out += "--- SCENE 3 - THE BUILD UP ---\n";
@@ -97,10 +106,15 @@ function make(){
   out += "BIG REVEAL: " + tw + "\nEveryone is shocked, mouth open. Silence 1 sec, then dramatic music.\n\n";
   out += "--- SCENE 5 - THE ENDING + LESSON ---\n";
   out += ch + " walks away confident. Final line: 'Never judge a book by its cover.'\nEnd with: FOLLOW FOR PART 2 👇\n\n";
+  out += "--- FOR LONG YOUTUBE MOVIE ---\n";
+  out += "This story is " + len + " long. Split it into many parts. Repeat the pattern: Hook -> Problem -> New Enemy -> Small Win -> Bigger Problem -> Twist -> Happy Ending. Keep viewers watching till the end.\n\n";
+  out += "--- YOUTUBE TITLE + DESCRIPTION ---\n";
+  out += "Title: " + genre + " | " + idea + " | Full Movie (" + len + ")\n";
+  out += "Description: " + ch + " - " + idea + ". Twist: " + tw + ". Watch till the end! Like and Subscribe.\n\n";
   out += "--- TIKTOK CAPTION ---\n";
   out += genre + " | " + idea + " | Part 1 😱 #fyp #ghana #viral #drama\n\n";
-  out += "--- PASTE THIS INTO VEO / KLING ---\n";
-  out += "Create a realistic cinematic vertical 9:16 TikTok video, " + genre + ". Story: " + idea + ". Main character: " + ch + ". Twist ending: " + tw + ". Real actors, real dialogue, emotional faces, yellow subtitles.";
+  out += "--- PASTE THIS INTO VEO / KLING / YOUTUBE AI ---\n";
+  out += "Create a realistic cinematic video, " + len + " long, " + genre + ". Story: " + idea + ". Main character: " + ch + ". Twist ending: " + tw + ". Real actors, real dialogue, emotional faces, yellow subtitles. For YouTube: 16:9 horizontal. For TikTok: 9:16 vertical.";
 
   document.getElementById('out').innerText = out;
 }
