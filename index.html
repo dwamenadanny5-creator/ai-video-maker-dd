@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DWAMENA VIDEO EDITOR V5 - LIKE CAPCUT</title>
+<title>DWAMENA EDITOR V6 - REAL MOVING VIDEO</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui;background:#0f0f1a;color:#fff;padding:14px}
@@ -12,105 +12,101 @@ h1 span{color:#ff2d55}
 .card{background:#1c1c2e;border-radius:16px;padding:14px;margin:12px 0}
 label{font-weight:700;font-size:13px;color:#ffd166}
 select,input,textarea{width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0 12px;background:#2a2a40;color:#fff;font-size:14px}
-textarea{min-height:120px}
+textarea{min-height:110px}
 button{width:100%;padding:14px;border:0;border-radius:12px;background:#ff2d55;color:#fff;font-weight:800;font-size:15px;margin-top:8px}
 button.sec{background:#00c2ff}
 button.green{background:#00c853}
-button.orange{background:#ff9800;color:#000}
 button.dark{background:#333}
-#stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#stage img{width:100%;height:100%;object-fit:cover;transition:transform 4s}
-#stage.playing img{transform:scale(1.15)}
-#sub{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:22px;font-weight:800;color:yellow;text-shadow:2px 2px 0 #000;padding:0 10px}
-#titleTop{position:absolute;top:10px;left:0;right:0;text-align:center;font-weight:800;font-size:16px;text-shadow:1px 1px 0 #000}
+button.orange{background:#ff9800;color:#000}
+#stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+#stage video{width:100%;height:100%;object-fit:cover}
+#sub{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:22px;font-weight:800;color:yellow;text-shadow:2px 2px 0 #000;padding:0 10px;z-index:2}
+#titleTop{position:absolute;top:10px;left:0;right:0;text-align:center;font-weight:800;font-size:16px;text-shadow:1px 1px 0 #000;z-index:2}
 .timeline{display:flex;gap:6px;overflow-x:auto;margin-top:10px}
-.timeline div{min-width:70px;height:50px;background:#2a2a40;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border:2px solid transparent}
+.timeline div{min-width:70px;height:50px;background:#2a2a40;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;border:2px solid transparent;text-align:center}
 .timeline div.active{border-color:#ff2d55}
 .small{font-size:12px;opacity:.8;text-align:center}
 </style>
 </head>
 <body>
-<h1>🎬 DWAMENA <span>EDITOR V5</span> - LIKE CAPCUT</h1>
-<p class="small">Write Script -> Add Pictures -> Play + Voice -> Record -> Post on YouTube</p>
+<h1>🎬 DWAMENA <span>EDITOR V6</span> - REAL MOVING VIDEO</h1>
+<p class="small">Real videos: People walk, run, drive, fight - Not photos!</p>
 
 <div class="card">
-<label>🎥 YOUR MOVIE PREVIEW (16:9 For YouTube)</label>
+<label>🎥 YOUR MOVIE - REAL VIDEO PLAYER</label>
 <div id="stage">
-<img id="stageImg" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800">
+<video id="stageVideo" autoplay muted loop playsinline src="https://videos.pexels.com/video-files/3205624/3205624-hd_1920_1080_25fps.mp4"></video>
 <div id="titleTop">KWASI WUSU - THE LAST SOLDIER</div>
-<div id="sub">Tap PLAY to watch your movie...</div>
+<div id="sub">Tap PLAY to watch - People will MOVE!</div>
 </div>
 <div class="timeline" id="timeline"></div>
-<p class="small" id="status">Ready. Choose scene below to change picture.</p>
+<p class="small" id="status">Scene 1 / 6 - City - People moving</p>
 </div>
 
 <div class="card">
 <label>1. MOVIE TITLE</label>
 <input id="movieTitle" value="KWASI WUSU - THE LAST SOLDIER">
 
-<label>2. YOUR SCRIPT - TYPE WHAT THE VOICE WILL SAY (Like CapCut Script to Video)</label>
-<textarea id="script">Kwasi Wusu was just a taxi driver in Accra. But everyone laughed at him. They did not know he was a soldier. One day, the mafia kidnapped the woman he loves. Kwasi opened his old army box. He said, I have to break my promise. Now, one man against a whole mafia. Watch till the end. The twist will shock you.</textarea>
+<label>2. YOUR SCRIPT - VOICE WILL SPEAK THIS</label>
+<textarea id="script">Kwasi Wusu was just a taxi driver in Accra. Everyone laughed at him. They did not know he was a soldier. One day, the mafia kidnapped Ama, the woman he loves. Kwasi opened his old army box. He said, I have to break my promise. Now, one man against a whole mafia. The twist is his brother is alive. Kwasi wins. Never judge a book by its cover.</textarea>
 
-<label>3. CHOOSE SCENE PICTURES - TAP A SCENE TO CHANGE IT</label>
+<label>3. CHOOSE SCENE TO CHANGE VIDEO</label>
 <select id="sceneSel">
-<option value="0">Scene 1 - Accra Street / Taxi</option>
-<option value="1">Scene 2 - Market Fight</option>
-<option value="2">Scene 3 - Soldier Flashback</option>
-<option value="3">Scene 4 - Girl Kidnapped</option>
-<option value="4">Scene 5 - Army Box Open</option>
-<option value="5">Scene 6 - Final Battle</option>
+<option value="0">Scene 1 - Accra City / Driving</option>
+<option value="1">Scene 2 - Market / People Walking</option>
+<option value="2">Scene 3 - Soldier / Running</option>
+<option value="3">Scene 4 - Girl / Sad / Danger</option>
+<option value="4">Scene 5 - Fight / Action</option>
+<option value="5">Scene 6 - Happy Ending / Family</option>
 </select>
-<select id="picSel">
-<option value="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800">🏙️ Accra City</option>
-<option value="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?w=800">🚕 Taxi / Street</option>
-<option value="https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=800">🛍️ Market</option>
-<option value="https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=800">🪖 Soldier</option>
-<option value="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800">👩 Girl</option>
-<option value="https://images.unsplash.com/photo-1470075801209-17f9ec0cada6?w=800">🌙 Night / Danger</option>
-<option value="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800">🔥 Fire / Action</option>
-<option value="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800">🎬 Cinema / Movie</option>
+<select id="vidSel">
+<option value="https://videos.pexels.com/video-files/3205624/3205624-hd_1920_1080_25fps.mp4">🏙️ City Traffic - Cars Moving</option>
+<option value="https://videos.pexels.com/video-files/3015510/3015510-hd_1920_1080_24fps.mp4">🚶 People Walking in City</option>
+<option value="https://videos.pexels.com/video-files/2795747/2795747-hd_1920_1080_25fps.mp4">🏃 Man Running - Action</option>
+<option value="https://videos.pexels.com/video-files/3205624/3205624-hd_1920_1080_25fps.mp4">🚕 Driving in City</option>
+<option value="https://videos.pexels.com/video-files/2759477/2759477-hd_1920_1080_25fps.mp4">👊 Fight Training - Punching</option>
+<option value="https://videos.pexels.com/video-files/3015510/3015510-hd_1920_1080_24fps.mp4">👩 Woman Walking - Sad</option>
+<option value="https://videos.pexels.com/video-files/2795747/2795747-hd_1920_1080_25fps.mp4">🔥 Running / Chasing</option>
+<option value="https://videos.pexels.com/video-files/3205624/3205624-hd_1920_1080_25fps.mp4">🌅 Happy Ending - City Sunset</option>
 </select>
-<button class="sec" onclick="changePic()">🖼️ CHANGE PICTURE FOR THIS SCENE</button>
+<button class="sec" onclick="changeVid()">🎬 CHANGE VIDEO FOR THIS SCENE</button>
 
-<label>4. VOICE</label>
+<label>4. VOICE SPEED</label>
 <select id="voiceSel">
-<option value="1">Male Deep Voice</option>
-<option value="0.8">Male Slow Story Voice</option>
+<option value="1">Normal Voice</option>
+<option value="0.8">Slow Story Voice</option>
 <option value="1.3">Fast TikTok Voice</option>
 </select>
 
-<button onclick="playMovie()">▶️ PLAY MOVIE WITH VOICE + SUBTITLES</button>
+<button onclick="playMovie()">▶️ PLAY MOVIE - REAL VIDEO + VOICE + SUBTITLES</button>
 <button class="dark" onclick="stopMovie()">⏹️ STOP</button>
-<button class="green" onclick="alert('To SAVE video: On Android, use Screen Record while movie is playing, then post it. That is how CapCut export works in this free version.')">📹 HOW TO SAVE VIDEO - TAP HERE</button>
-<button class="orange" onclick="makeScript()">✨ GENERATE KWASI WUSU SCRIPT AUTOMATIC</button>
+<button class="orange" onclick="makeScript()">✨ LOAD KWASI WUSU SCRIPT</button>
+<button class="green" onclick="alert('To SAVE: Turn on Screen Recorder on your phone, tap PLAY, let it play full, stop recorder. You now have MP4!')">📹 HOW TO SAVE VIDEO</button>
 </div>
 
 <div class="card">
-<label>HOW IT WORKS LIKE CAPCUT</label>
-<p style="font-size:13px;line-height:1.6">1. Your script is split into sentences. Each sentence = 1 scene.<br>2. Each scene shows a picture + yellow subtitle + voice speaks it.<br>3. To SAVE: Turn on your phone Screen Recorder, tap PLAY, let it play, stop recorder = You have MP4 video! Post on YouTube / TikTok.</p>
+<p style="font-size:13px;line-height:1.6"><b>WHY THIS MOVES NOW:</b><br>Old V5 used PHOTOS - photos can't walk.<br>New V6 uses REAL VIDEOS - videos DO walk, run, drive, fight.<br><br><b>NOTE:</b> The actors are real stock actors, not Kwasi Wusu face. To get Kwasi face talking, you need Veo (paid). But for FREE YouTube, this is what most channels use - real moving video + your story voice.</p>
 </div>
 
 <script>
-let pics = [
-"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
-"https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=800",
-"https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=800",
-"https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800",
-"https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=800",
-"https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800"
+let vids = [
+"https://videos.pexels.com/video-files/3205624/3205624-hd_1920_1080_25fps.mp4",
+"https://videos.pexels.com/video-files/3015510/3015510-hd_1920_1080_24fps.mp4",
+"https://videos.pexels.com/video-files/2795747/2795747-hd_1920_1080_25fps.mp4",
+"https://videos.pexels.com/video-files/3015510/3015510-hd_1920_1080_24fps.mp4",
+"https://videos.pexels.com/video-files/2759477/2759477-hd_1920_1080_25fps.mp4",
+"https://videos.pexels.com/video-files/3205624/3205624-hd_1920_1080_25fps.mp4"
 ];
-let playing=false;
-let utter=null;
-let idx=0;
-let timer=null;
+let playing=false, idx=0, timer=null;
+let video=document.getElementById('stageVideo');
 
 function renderTimeline(){
   let t=document.getElementById('timeline');
   t.innerHTML="";
-  pics.forEach((p,i)=>{
+  vids.forEach((v,i)=>{
     let d=document.createElement('div');
-    d.innerHTML = "🎬 "+(i+1);
-    d.onclick=()=>{idx=i;showScene(i)};
+    d.innerHTML="🎬 "+(i+1);
+    d.onclick=()=>showScene(i);
     t.appendChild(d);
   });
 }
@@ -118,54 +114,36 @@ renderTimeline();
 
 function showScene(i){
   idx=i;
-  document.getElementById('stageImg').src=pics[i];
+  video.src=vids[i];
+  video.play();
   document.getElementById('titleTop').innerText=document.getElementById('movieTitle').value;
   let sentences=document.getElementById('script').value.split('.');
   let txt=sentences[i]||sentences[0];
   document.getElementById('sub').innerText=txt;
-  document.getElementById('status').innerText="Scene "+(i+1)+" / 6 - "+txt.slice(0,60);
+  document.getElementById('status').innerText="Scene "+(i+1)+" / 6 - MOVING VIDEO PLAYING - "+txt.slice(0,50);
 }
 
-function changePic(){
+function changeVid(){
   let s=parseInt(document.getElementById('sceneSel').value);
-  pics[s]=document.getElementById('picSel').value;
-  renderTimeline();
-  showScene(s);
-  alert('Picture changed for Scene '+(s+1));
+  vids[s]=document.getElementById('vidSel').value;
+  renderTimeline(); showScene(s);
+  alert('Video changed for Scene '+(s+1)+' - Now it MOVES!');
 }
 
 function playMovie(){
-  stopMovie();
-  playing=true;
-  document.getElementById('stage').classList.add('playing');
+  stopMovie(); playing=true;
   let text=document.getElementById('script').value;
-  let sentences=text.split('.').filter(s=>s.trim().length>2);
-  idx=0;
-  showScene(0);
-  utter=new SpeechSynthesisUtterance(text);
-  utter.rate=parseFloat(document.getElementById('voiceSel').value);
-  utter.onboundary=(e)=>{
-    // move scene every ~8 seconds
-  };
-  speechSynthesis.speak(utter);
-  timer=setInterval(()=>{
-    if(!playing) return;
-    idx=(idx+1)%pics.length;
-    showScene(idx);
-  },7000);
-  document.getElementById('status').innerText="▶️ PLAYING - Turn on Screen Recorder now to SAVE!";
+  let u=new SpeechSynthesisUtterance(text);
+  u.rate=parseFloat(document.getElementById('voiceSel').value);
+  speechSynthesis.speak(u);
+  idx=0; showScene(0);
+  timer=setInterval(()=>{ if(!playing) return; idx=(idx+1)%vids.length; showScene(idx); },7000);
+  document.getElementById('status').innerText="▶️ PLAYING - Real moving video + Voice! Turn on Screen Recorder to SAVE!";
 }
-
-function stopMovie(){
-  playing=false;
-  speechSynthesis.cancel();
-  clearInterval(timer);
-  document.getElementById('stage').classList.remove('playing');
-}
-
+function stopMovie(){ playing=false; speechSynthesis.cancel(); clearInterval(timer); }
 function makeScript(){
-  document.getElementById('script').value="Kwasi Wusu was just a taxi driver in Accra. Everyone laughed at him. They did not know he was a soldier. One day, the mafia kidnapped Ama, the woman he loves. Kwasi opened his old army box. He said, I have to break my promise. Now, one man against a whole mafia. The twist is his brother is alive and works for the villain. Kwasi wins. Never judge a book by its cover.";
-  alert('Kwasi Wusu script loaded! Tap PLAY');
+  document.getElementById('script').value="Kwasi Wusu was just a taxi driver in Accra. Everyone laughed at him. They did not know he was a soldier. One day, the mafia kidnapped Ama, the woman he loves. Kwasi opened his old army box. He said, I have to break my promise. Now, one man against a whole mafia. The twist is his brother is alive. Kwasi wins. Never judge a book by its cover.";
+  alert('Kwasi Wusu script loaded! Tap PLAY - videos will MOVE now!');
 }
 </script>
 </body>
